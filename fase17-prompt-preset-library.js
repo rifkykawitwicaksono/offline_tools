@@ -40,7 +40,7 @@ const p=selected();
 if($('character')){$('character').value=p.character;$('character').dispatchEvent(new Event('change',{bubbles:true}));}
 let applied=0,skipped=[];
 Object.entries(p.values).forEach(([id,value])=>{
-if(setSelect(id,value))applied++;else skipped.push(id);
+if(id==='color'){return;}\nif(setSelect(id,value))applied++;else skipped.push(id);
 });
 if($('color')&&p.values.color){$('color').value=p.values.color;$('color').dispatchEvent(new Event('input',{bubbles:true}));applied++;}
 if($('extra')){$('extra').value='';}
