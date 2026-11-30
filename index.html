@@ -88,4 +88,5 @@ async function copy(text){if(!text.trim())return;try{await navigator.clipboard.w
 $('copyImage').onclick=()=>copy($('imagePrompt').value);$('copyVideo').onclick=()=>copy($('videoPrompt').value);$('copyAll').onclick=()=>copy('IMAGE PROMPT\n'+$('imagePrompt').value+'\n\nVIDEO PROMPT\n'+$('videoPrompt').value);
 renderVisibility();makePrompts();
 </script>
+<script src="fase1-karakter.js"></script>
 </body></html>
