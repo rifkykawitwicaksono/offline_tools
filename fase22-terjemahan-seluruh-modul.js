@@ -548,6 +548,11 @@ pairs.push(...[
 ["earth-tone","warna bumi"]
 ]);
 
+
+pairs.push(...[
+["natural","alami"],
+["subtle","halus"]
+]);
 const uniquePairs=[];const seenPairSources=new Set();for(const pair of pairs){if(!seenPairSources.has(pair[0])){seenPairSources.add(pair[0]);uniquePairs.push(pair);}}pairs.length=0;pairs.push(...uniquePairs);
 pairs.sort((a,b)=>b[0].length-a[0].length);
 function tr(s){let out=String(s||'');for(const [a,b] of pairs)out=out.split(a).join(b);return out;}
