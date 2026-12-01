@@ -53,14 +53,14 @@
 const $=id=>document.getElementById(id);
 let kind='image';
 const outfits={
- adult:['Elegant sheer-overlay evening dress with opaque lining','Black lace fashion dress with full opaque lining','Satin evening gown','Chic fitted cocktail dress','Swimsuit fashion editorial','Elegant bikini fashion editorial','Casual oversized shirt and shorts','Luxury streetwear outfit','Tailored blazer dress'],
- teen:['Age-appropriate casual streetwear','Korean-inspired cardigan and pleated skirt','Oversized hoodie and jeans','School-free casual summer outfit','Modest floral sundress','Sporty jacket and sneakers','Trendy denim outfit'],
- adultman:['Tailored black suit','Smart casual shirt and trousers','Luxury streetwear outfit','Minimalist summer outfit']
+ adult:['Gaun malam dengan lapisan luar tipis dan lapisan dalam tertutup','Gaun renda hitam dengan lapisan dalam tertutup','Gaun malam berbahan satin','Gaun koktail berpotongan elegan','Busana renang untuk editorial mode','Bikini untuk editorial mode dewasa','Kemeja longgar dan celana pendek kasual','Busana jalanan mewah','Gaun blazer berpotongan rapi'],
+ teen:['Busana jalanan kasual yang sesuai usia','Kardigan bergaya Korea dan rok lipit','Hoodie longgar dan celana jin','Busana musim panas kasual, bukan seragam sekolah','Gaun musim panas bermotif bunga yang sopan','Jaket sporty dan sepatu kets','Busana denim kekinian'],
+ adultman:['Setelan hitam berpotongan rapi','Kemeja dan celana panjang bergaya kasual rapi','Busana jalanan mewah','Busana musim panas minimalis']
 };
 const poses={
  adult:['Berdiri dengan postur elegan dan percaya diri','Duduk dengan bahu rileks','Berjalan alami ke arah kamera','Menoleh ke belakang dalam pose editorial busana','Satu tangan merapikan rambut dengan lembut'],
  teen:['Berdiri alami dengan postur santai dan ceria','Berjalan santai di luar ruangan','Duduk di bangku dalam pose gaya hidup yang spontan','Tersenyum ke arah kamera','Memandang ke arah lain dengan ekspresi penuh pemikiran'],
- adultman:['Standing confidently with relaxed posture','Berjalan alami ke arah kamera','Seated editorial portrait pose','Looking toward the horizon']
+ adultman:['Berdiri percaya diri dengan postur santai','Berjalan alami ke arah kamera','Pose potret editorial sambil duduk','Memandang ke arah cakrawala']
 };
 function fillOptions(id,arr){$(id).innerHTML=arr.map(x=>`<option>${x}</option>`).join('')}
 function updateCharacter(){
@@ -68,7 +68,7 @@ function updateCharacter(){
  fillOptions('outfit',outfits[c]);fillOptions('pose',poses[c]);
  $('safetyNotice').style.display=teen?'block':'none';
  if(teen){$('safetyNotice').textContent='Human Teen mode: age-appropriate fashion, natural poses, and non-sexual visual concepts only.'}
- else $('safetyNotice').textContent='Adult character mode (21+). Keep styling within non-explicit fashion and editorial imagery.';
+ else $('safetyNotice').textContent='Mode karakter dewasa (21+). Gunakan busana dan konsep editorial yang tidak eksplisit.';
 }
 $('character').addEventListener('change',updateCharacter);updateCharacter();
 document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('active',x===b));renderVisibility()}));
@@ -79,7 +79,7 @@ function makePrompts(){
  const subject=teen?'remaja perempuan dengan penampilan sesuai usia':c;
  const details=$('extra').value.trim();
  const image=`Fotorealistis ${$('look').value.toLowerCase()} yang menampilkan ${subject}. Rambut: ${$('hair').value}. Busana: ${$('outfit').value}, ${$('color').value}. Pose: ${$('pose').value}. Ekspresi: ${$('expression').value}. Lokasi: ${$('location').value}. Pencahayaan: ${$('lighting').value}. Kamera: ${$('camera').value}. Tekstur kulit yang sangat realistis, anatomi alami, tekstur kain terperinci, proporsi realistis, fotografi autentik, bentuk tangan dan jari yang wajar, subjek tajam, komposisi tertata${details?'. Detail tambahan: '+details:''}.`;
- const video=`Buat klip realistis berdurasi 5–7 detik dari gambar menjadi video yang menampilkan the same ${subject} dari gambar referensi. Pertahankan identitas wajah, gaya rambut, busana, proporsi tubuh, dan konsistensi adegan. Aksi: ${teen?'gerakan gaya hidup alami dan ceria, seperti lambaian kecil atau beberapa langkah santai':'gerakan alami yang halus, sedikit menoleh, napas rileks, dan perubahan ekspresi lembut'}. Kamera: kamera mendekat perlahan dan halus dengan sedikit kesan kamera genggam. Lingkungan: rambut dan pakaian bergerak sedikit secara alami. Pencahayaan tetap konsisten dengan ${$('lighting').value}. Gerakan halus dengan fisika realistis, tanpa distorsi wajah, kedipan visual, atau perubahan adegan mendadak.`;
+ const video=`Buat klip realistis berdurasi 5–7 detik dari gambar menjadi video yang menampilkan orang yang sama ${subject} dari gambar referensi. Pertahankan identitas wajah, gaya rambut, busana, proporsi tubuh, dan konsistensi adegan. Aksi: ${teen?'gerakan gaya hidup alami dan ceria, seperti lambaian kecil atau beberapa langkah santai':'gerakan alami yang halus, sedikit menoleh, napas rileks, dan perubahan ekspresi lembut'}. Kamera: kamera mendekat perlahan dan halus dengan sedikit kesan kamera genggam. Lingkungan: rambut dan pakaian bergerak sedikit secara alami. Pencahayaan tetap konsisten dengan ${$('lighting').value}. Gerakan halus dengan fisika realistis, tanpa distorsi wajah, kedipan visual, atau perubahan adegan mendadak.`;
  $('imagePrompt').value=image;$('videoPrompt').value=video;renderVisibility();$('status').textContent='Prompt berhasil dibuat. Kamu bisa menyalin dan menggunakannya di AI pilihanmu.';
 }
 $('generate').addEventListener('click',makePrompts);
