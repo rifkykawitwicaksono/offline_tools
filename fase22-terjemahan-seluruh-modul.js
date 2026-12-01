@@ -424,6 +424,25 @@ pairs.push(...[
 ["charcoal, white shirt, understated details","abu arang, kemeja putih, detail sederhana"],
 ["Organic surfaces","Permukaan alami"]
 ]);
+pairs.push(...[
+["Chestnut brown","Cokelat kastanye"],
+["Ash brown","Cokelat keabu-abuan"],
+["Honey blonde","Pirang madu"],
+["Beige blonde","Pirang beige"],
+["Copper red","Merah tembaga"],
+["Burgundy","Merah burgundy"],
+["Rose brown","Cokelat mawar"],
+["Blue-black","Hitam kebiruan"],
+["Silver gray","Abu-abu perak"],
+["Balayage brown","Cokelat dengan teknik balayage"],
+["Porcelain","Putih porselen"],
+["Fair","Kulit cerah"],
+["Light beige","Beige muda"],
+["Neutral beige","Beige netral"],
+["Golden beige","Beige keemasan"],
+["Deep brown","Cokelat pekat"],
+["Rich dark brown","Cokelat gelap pekat"]
+]);
 const uniquePairs=[];const seenPairSources=new Set();for(const pair of pairs){if(!seenPairSources.has(pair[0])){seenPairSources.add(pair[0]);uniquePairs.push(pair);}}pairs.length=0;pairs.push(...uniquePairs);
 pairs.sort((a,b)=>b[0].length-a[0].length);
 function tr(s){let out=String(s||'');for(const [a,b] of pairs)out=out.split(a).join(b);return out;}
