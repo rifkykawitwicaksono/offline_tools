@@ -550,6 +550,15 @@ pairs.push(...[
 
 
 pairs.push(...[
+["Camera and composition direction: ","ARAHAN KAMERA DAN KOMPOSISI: "],
+["Camera and framing continuity: ","KESINAMBUNGAN KAMERA DAN PEMBINGKAIAN: "],
+["Keep the framing respectful and age-appropriate, with no suggestive camera angles or body emphasis.","Gunakan pembingkaian yang sopan dan sesuai usia, tanpa sudut kamera yang mengarah pada kesan sugestif atau menonjolkan bagian tubuh."],
+["Maintain natural human proportions and professional editorial framing.","Pertahankan proporsi tubuh manusia yang alami dan pembingkaian editorial yang profesional."],
+["Keep the camera perspective, focal length appearance, subject scale, and framing consistent throughout the clip. Avoid sudden zooms, perspective warping, cropping through the subject, or camera jumps.","Pertahankan perspektif kamera, tampilan panjang fokus, skala subjek, dan pembingkaian secara konsisten sepanjang klip. Hindari pembesaran mendadak, distorsi perspektif, pemotongan bagian subjek, atau perpindahan kamera yang tiba-tiba."],
+["Tentukan ukuran shot, sudut kamera, lensa, komposisi, fokus, dan rasio gambar.","Atur ukuran bidikan, sudut kamera, lensa, komposisi, fokus, dan rasio gambar."]
+]);
+
+pairs.push(...[
 ["natural","alami"],
 ["subtle","halus"]
 ]);
