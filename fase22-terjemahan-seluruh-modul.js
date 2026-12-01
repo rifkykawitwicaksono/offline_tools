@@ -443,6 +443,15 @@ pairs.push(...[
 ["Deep brown","Cokelat pekat"],
 ["Rich dark brown","Cokelat gelap pekat"]
 ]);
+
+pairs.push(...[
+["Klasik timeless","Klasik yang tak lekang waktu"],
+["Bohemian","Gaya bohemia"],
+["Vintage","Gaya klasik"],
+["Parisian chic","Gaya elegan Paris"],
+["Sporty","Sportif"],
+["Urban contemporary","Gaya urban kontemporer"]
+]);
 const uniquePairs=[];const seenPairSources=new Set();for(const pair of pairs){if(!seenPairSources.has(pair[0])){seenPairSources.add(pair[0]);uniquePairs.push(pair);}}pairs.length=0;pairs.push(...uniquePairs);
 pairs.sort((a,b)=>b[0].length-a[0].length);
 function tr(s){let out=String(s||'');for(const [a,b] of pairs)out=out.split(a).join(b);return out;}
