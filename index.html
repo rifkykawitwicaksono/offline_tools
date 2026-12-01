@@ -39,7 +39,7 @@
 </section>
 <section class="panel">
 <h3>02 — Hasil prompt</h3>
-<div class="subhead"><label for="imagePrompt">GAMBAR PROMPT</label><span class="mini">Bahasa Indonesia</span></div>
+<div class="subhead"><label for="imagePrompt">PROMPT GAMBAR</label><span class="mini">Bahasa Indonesia</span></div>
 <textarea id="imagePrompt" class="output" spellcheck="false"></textarea>
 <div id="videoWrap"><div class="subhead"><label for="videoPrompt">PROMPT VIDEO</label><span class="mini">Gerakan dan kamera</span></div><textarea id="videoPrompt" class="output" spellcheck="false"></textarea></div>
 <div class="actions"><button class="action primary" id="copyImage">Salin Prompt Gambar</button><button class="action secondary" id="copyVideo">Salin Prompt Video</button><button class="action secondary" id="copyAll">Salin Semua</button></div>
@@ -47,7 +47,7 @@
 <div class="hint">Tool ini menyusun teks prompt. Pembuatan gambar/video dilakukan di layanan AI pilihanmu.</div>
 </section>
 </div>
-<div class="footer">AI HUMAN STUDIO · Prompt composition tool · Gunakan foto referensi hanya dengan izin pemiliknya.</div>
+<div class="footer">AI HUMAN STUDIO · Alat penyusun prompt · Gunakan foto referensi hanya dengan izin pemiliknya.</div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -67,7 +67,7 @@ function updateCharacter(){
  const c=$('character').value, teen=c==='teen';
  fillOptions('outfit',outfits[c]);fillOptions('pose',poses[c]);
  $('safetyNotice').style.display=teen?'block':'none';
- if(teen){$('safetyNotice').textContent='Human Teen mode: age-appropriate fashion, natural poses, and non-sexual visual concepts only.'}
+ if(teen){$('safetyNotice').textContent='Mode remaja: busana sesuai usia, pose alami, dan hanya konsep visual non-seksual.'}
  else $('safetyNotice').textContent='Mode karakter dewasa (21+). Gunakan busana dan konsep editorial yang tidak eksplisit.';
 }
 $('character').addEventListener('change',updateCharacter);updateCharacter();
