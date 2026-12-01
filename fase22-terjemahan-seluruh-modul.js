@@ -569,8 +569,9 @@ function scan(root=document){const elements=[];if(root.nodeType===1)elements.pus
  root.querySelectorAll('input[placeholder],textarea[placeholder],[title],[aria-label],[alt]').forEach(el=>{['placeholder','title','aria-label','alt'].forEach(attr=>{if(el.hasAttribute(attr))el.setAttribute(attr,tr(el.getAttribute(attr)));});});root.querySelectorAll('input[type="button"][value],input[type="submit"][value],input[type="reset"][value]').forEach(el=>{el.value=tr(el.value);});}
 function translateOutputs(){['imagePrompt','videoPrompt','negativePrompt','moodboardOutput','storyboardOutput','multiAngleOutput','poseLibraryOutput'].forEach(id=>{const el=$(id);if(el&&el.value)el.value=tr(el.value);});}
 scan();
-const observer=new MutationObserver(records=>{for(const r of records){r.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);else if(n.nodeType===3)n.textContent=tr(n.textContent);});if(r.type==='characterData')r.target.textContent=tr(r.target.textContent);}});
-observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+const observer=new MutationObserver(records=>{for(const r of records){r.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n);});}});
+/* Amati elemen yang ditambahkan saja. Mengamati perubahan teks yang dibuat oleh penerjemah sendiri dapat memicu MutationObserver berulang tanpa henti. */
+observer.observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(translateOutputs,0);});
 window.addEventListener('aiHumanStudio:prompt-generated',translateOutputs);
 translateOutputs();
