@@ -15,34 +15,34 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">CREATIVE PROMPT LAB</div><h1>AI HUMAN STUDIO</h1></div></div><div class="tag">IMAGE + VIDEO PROMPT GENERATOR</div></header>
-<section class="hero"><div class="eyebrow">BUILD YOUR VISUAL CONCEPT</div><h2>Ubah ide menjadi prompt <span class="glow">fotorealistis.</span></h2><p>Rancang karakter, outfit, lokasi, pose, pencahayaan, dan gerakan kamera. Hasilnya berupa prompt siap salin untuk generator gambar atau video AI.</p></section>
+<header class="top"><div class="brand"><div class="logo">✦</div><div><div class="eyebrow">LABORATORIUM PROMPT KREATIF</div><h1>AI HUMAN STUDIO</h1></div></div><div class="tag">PEMBUAT PROMPT GAMBAR & VIDEO</div></header>
+<section class="hero"><div class="eyebrow">BANGUN KONSEP VISUAL</div><h2>Ubah ide menjadi prompt <span class="glow">fotorealistis.</span></h2><p>Rancang karakter, outfit, lokasi, pose, pencahayaan, dan gerakan kamera. Hasilnya berupa prompt siap salin untuk generator gambar atau video AI.</p></section>
 <div class="layout">
 <section class="panel">
 <h3>01 — Atur konsep visual</h3>
-<div class="mode" role="group" aria-label="Jenis output"><button class="active" data-kind="image">IMAGE</button><button data-kind="video">VIDEO</button><button data-kind="both">IMAGE + VIDEO</button></div>
+<div class="mode" role="group" aria-label="Jenis output"><button class="active" data-kind="image">GAMBAR</button><button data-kind="video">VIDEO</button><button data-kind="both">GAMBAR + VIDEO</button></div>
 <div class="notice" id="safetyNotice">Mode Human Teen hanya menyediakan konsep fashion dan visual non-seksual. Untuk gaya sensual atau pakaian transparan, pilih karakter dewasa.</div>
 <div class="grid">
 <div class="field"><label for="character">Kategori karakter</label><select id="character"><option value="adult">Wanita dewasa (21+)</option><option value="teen">Remaja (non-seksual)</option><option value="adultman">Pria dewasa (21+)</option></select></div>
 <div class="field"><label for="look">Gaya visual</label><select id="look"><option>Editorial fotorealistis</option><option>Foto alami bergaya ponsel</option><option>Fotografi sinematik</option><option>Kampanye mode mewah</option><option>Fotografi estetika Korea</option><option>Potret lembut bernuansa mimpi</option></select></div>
 <div class="field"><label for="outfit">Pakaian</label><select id="outfit"></select></div>
-<div class="field"><label for="color">Warna / detail outfit</label><input id="color" value="hitam dengan detail kain elegan" placeholder="Contoh: ivory satin, floral pattern"></div>
+<div class="field"><label for="color">Warna / detail outfit</label><input id="color" value="hitam dengan detail kain elegan" placeholder="Contoh: satin putih gading, motif bunga"></div>
 <div class="field"><label for="hair">Rambut</label><select id="hair"><option>Rambut gelap panjang bergelombang</option><option>Potongan rambut bob pendek</option><option>Rambut merah muda panjang dan lurus</option><option>Rambut cokelat berlayer</option><option>Rambut ikal alami</option><option>Kuncir rapi</option></select></div>
 <div class="field"><label for="expression">Ekspresi</label><select id="expression"><option>Ekspresi percaya diri dan lembut</option><option>Senyum hangat alami</option><option>Ekspresi serius bergaya editorial</option><option>Ekspresi ceria dan menyenangkan</option><option>Ekspresi tenang dan spontan</option></select></div>
 <div class="field"><label for="pose">Pose</label><select id="pose"></select></div>
 <div class="field"><label for="location">Lokasi</label><select id="location"><option>Kamar tidur modern mewah</option><option>Studio minimalis</option><option>Atap gedung saat matahari terbenam</option><option>Pantai tropis</option><option>Kolam renang mewah</option><option>Jalan kota modern</option><option>Lorong hotel elegan</option><option>Interior kafe yang terang</option></select></div>
 <div class="field"><label for="lighting">Pencahayaan</label><select id="lighting"><option>Cahaya alami lembut dari jendela</option><option>Sinar matahari senja keemasan</option><option>Pencahayaan sinematik dramatis</option><option>Pencahayaan studio terang dan bersih</option><option>Pencahayaan neon ungu dan biru</option></select></div>
 <div class="field"><label for="camera">Kamera / framing</label><select id="camera"><option>Potret seluruh tubuh, lensa 50 mm</option><option>Potret tiga perempat tubuh, lensa 85 mm</option><option>Bidikan sedang, kamera sejajar mata</option><option>Potret jarak dekat, lensa 85 mm</option><option>Bidikan lebar yang memperlihatkan lingkungan, lensa 35 mm</option></select></div>
-<div class="field full"><label for="extra">Detail tambahan (opsional)</label><input id="extra" placeholder="Contoh: subtle wind in hair, realistic fabric texture"></div>
+<div class="field full"><label for="extra">Detail tambahan (opsional)</label><input id="extra" placeholder="Contoh: rambut tertiup angin lembut, tekstur kain realistis"></div>
 </div>
-<div class="actions"><button class="action primary" id="generate">✦ Generate Prompt</button><button class="action secondary" id="random">↻ Acak konsep</button></div>
+<div class="actions"><button class="action primary" id="generate">✦ Buat Prompt</button><button class="action secondary" id="random">↻ Acak konsep</button></div>
 </section>
 <section class="panel">
 <h3>02 — Hasil prompt</h3>
-<div class="subhead"><label for="imagePrompt">IMAGE PROMPT</label><span class="mini">Bahasa Inggris</span></div>
+<div class="subhead"><label for="imagePrompt">GAMBAR PROMPT</label><span class="mini">Bahasa Indonesia</span></div>
 <textarea id="imagePrompt" class="output" spellcheck="false"></textarea>
-<div id="videoWrap"><div class="subhead"><label for="videoPrompt">VIDEO PROMPT</label><span class="mini">Gerakan & kamera</span></div><textarea id="videoPrompt" class="output" spellcheck="false"></textarea></div>
-<div class="actions"><button class="action primary" id="copyImage">Copy Image Prompt</button><button class="action secondary" id="copyVideo">Copy Video Prompt</button><button class="action secondary" id="copyAll">Copy Semua</button></div>
+<div id="videoWrap"><div class="subhead"><label for="videoPrompt">PROMPT VIDEO</label><span class="mini">Gerakan dan kamera</span></div><textarea id="videoPrompt" class="output" spellcheck="false"></textarea></div>
+<div class="actions"><button class="action primary" id="copyImage">Salin Prompt Gambar</button><button class="action secondary" id="copyVideo">Salin Prompt Video</button><button class="action secondary" id="copyAll">Salin Semua</button></div>
 <div class="status" id="status" aria-live="polite"></div>
 <div class="hint">Tool ini menyusun teks prompt. Pembuatan gambar/video dilakukan di layanan AI pilihanmu.</div>
 </section>
@@ -78,14 +78,14 @@ function makePrompts(){
  const c=$('character').value==='adultman'?'pria dewasa berusia minimal 21 tahun':'wanita dewasa berusia minimal 21 tahun';
  const subject=teen?'remaja perempuan dengan penampilan sesuai usia':c;
  const details=$('extra').value.trim();
- const image=`Fotorealistis ${$('look').value.toLowerCase()} yang menampilkan ${subject}. Rambut: ${$('hair').value}. Busana: ${$('outfit').value}, ${$('color').value}. Pose: ${$('pose').value}. Ekspresi: ${$('expression').value}. Lokasi: ${$('location').value}. Pencahayaan: ${$('lighting').value}. Kamera: ${$('camera').value}. Highly realistic skin texture, natural anatomy, detailed fabric texture, realistic proportions, authentic photography, coherent hands and fingers, sharp subject, refined composition${details?'. Additional details: '+details:''}.`;
- const video=`Create a realistic 5–7 second image-to-video shot yang menampilkan the same ${subject} from the reference image. Pertahankan identitas wajah, gaya rambut, busana, proporsi tubuh, dan konsistensi adegan. Aksi: ${teen?'a natural, cheerful lifestyle movement, such as a small wave or a few casual steps':'subtle natural movement, a gentle head turn, relaxed breathing, and a soft change in expression'}. Kamera: slow smooth push-in with subtle handheld realism. Lingkungan: rambut dan pakaian bergerak sedikit secara alami. Lighting remains consistent with ${$('lighting').value}. Gerakan halus dengan fisika realistis, tanpa distorsi wajah, kedipan visual, atau perubahan adegan mendadak.`;
+ const image=`Fotorealistis ${$('look').value.toLowerCase()} yang menampilkan ${subject}. Rambut: ${$('hair').value}. Busana: ${$('outfit').value}, ${$('color').value}. Pose: ${$('pose').value}. Ekspresi: ${$('expression').value}. Lokasi: ${$('location').value}. Pencahayaan: ${$('lighting').value}. Kamera: ${$('camera').value}. Tekstur kulit yang sangat realistis, anatomi alami, tekstur kain terperinci, proporsi realistis, fotografi autentik, bentuk tangan dan jari yang wajar, subjek tajam, komposisi tertata${details?'. Detail tambahan: '+details:''}.`;
+ const video=`Buat klip realistis berdurasi 5–7 detik dari gambar menjadi video yang menampilkan the same ${subject} dari gambar referensi. Pertahankan identitas wajah, gaya rambut, busana, proporsi tubuh, dan konsistensi adegan. Aksi: ${teen?'gerakan gaya hidup alami dan ceria, seperti lambaian kecil atau beberapa langkah santai':'gerakan alami yang halus, sedikit menoleh, napas rileks, dan perubahan ekspresi lembut'}. Kamera: kamera mendekat perlahan dan halus dengan sedikit kesan kamera genggam. Lingkungan: rambut dan pakaian bergerak sedikit secara alami. Pencahayaan tetap konsisten dengan ${$('lighting').value}. Gerakan halus dengan fisika realistis, tanpa distorsi wajah, kedipan visual, atau perubahan adegan mendadak.`;
  $('imagePrompt').value=image;$('videoPrompt').value=video;renderVisibility();$('status').textContent='Prompt berhasil dibuat. Kamu bisa menyalin dan menggunakannya di AI pilihanmu.';
 }
 $('generate').addEventListener('click',makePrompts);
 $('random').addEventListener('click',()=>{['look','hair','expression','location','lighting','camera','pose','outfit'].forEach(id=>{const s=$(id);s.selectedIndex=Math.floor(Math.random()*s.options.length)});makePrompts()});
 async function copy(text){if(!text.trim())return;try{await navigator.clipboard.writeText(text);$('status').textContent='Berhasil disalin.'}catch(e){$('status').textContent='Clipboard tidak tersedia. Pilih teks lalu salin secara manual.'}}
-$('copyImage').onclick=()=>copy($('imagePrompt').value);$('copyVideo').onclick=()=>copy($('videoPrompt').value);$('copyAll').onclick=()=>copy('IMAGE PROMPT\n'+$('imagePrompt').value+'\n\nVIDEO PROMPT\n'+$('videoPrompt').value);
+$('copyImage').onclick=()=>copy($('imagePrompt').value);$('copyVideo').onclick=()=>copy($('videoPrompt').value);$('copyAll').onclick=()=>copy('GAMBAR PROMPT\n'+$('imagePrompt').value+'\n\nPROMPT VIDEO\n'+$('videoPrompt').value);
 renderVisibility();makePrompts();
 </script>
 <script src="fase1-karakter.js"></script>
