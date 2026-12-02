@@ -28,7 +28,7 @@
  const labels={"color":"Warna / detail pakaian","hair":"Model rambut","expression":"Ekspresi","pose":"Pose karakter","location":"Lokasi pemotretan","lighting":"Pencahayaan","camera":"Kamera / pembingkaian"};
  Object.keys(labels).forEach(id=>{const lab=document.querySelector('label[for="'+id+'"]');if(lab)lab.textContent=labels[id];});
  $("color").placeholder="Contoh: satin gading, motif bunga";$("extra").placeholder="Contoh: angin lembut pada rambut, tekstur kain realistis";
- $("generate").addEventListener("click",()=>{const teen=$("character").value==="teen";const details=data.map(f=>f[1]+": "+$(f[0]).value).join("; ");const base=$("extra").value.trim();$("extra").value=[base,details].filter(Boolean).join("; ");if(teen)$("safetyNotice").textContent="Mode remaja: hanya busana sesuai usia, pose natural, dan konsep visual non-seksual.";else $("safetyNotice").textContent="Mode dewasa (21+): pilihan busana dan konsep editorial dewasa tersedia dalam batas non-eksplisit.";setTimeout(()=>$("extra").value=base,0);},true);
+ $("generate").addEventListener("click",()=>{const details=data.map(f=>f[1]+": "+$(f[0]).value).join("; ");const base=$("extra").value.trim();$("extra").value=[base,details].filter(Boolean).join("; ");setTimeout(()=>$("extra").value=base,0);},true);
  $("random").addEventListener("click",()=>{data.forEach(f=>{const s=$(f[0]);s.selectedIndex=Math.floor(Math.random()*s.options.length);});},true);
  $("status").textContent="Pilih detail karakter, lalu buat prompt.";
 })();
