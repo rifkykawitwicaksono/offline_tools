@@ -63,11 +63,8 @@ const poses={
 };
 function fillOptions(id,arr){$(id).innerHTML=arr.map(x=>`<option>${x}</option>`).join('')}
 function updateCharacter(){
- const c=$('character').value, teen=c==='teen';
+ const c=$('character').value;
  fillOptions('outfit',outfits[c]);fillOptions('pose',poses[c]);
- $('safetyNotice').style.display=teen?'block':'none';
- if(teen){$('safetyNotice').textContent='Mode remaja: busana sesuai usia, pose alami, dan hanya konsep visual non-seksual.'}
- else $('safetyNotice').textContent='Mode karakter dewasa (21+). Gunakan busana dan konsep editorial yang tidak eksplisit.';
 }
 $('character').addEventListener('change',updateCharacter);updateCharacter();
 document.querySelectorAll('.mode button').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.kind;document.querySelectorAll('.mode button').forEach(x=>x.classList.toggle('active',x===b));renderVisibility()}));
