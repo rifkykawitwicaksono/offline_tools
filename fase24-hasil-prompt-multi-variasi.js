@@ -20,8 +20,8 @@ const copyAll=document.createElement('button');copyAll.type='button';copyAll.cla
 buttons.append(generate,copyAll);controls.append(buttons);panel.append(controls);
 const status=document.createElement('div');status.className='status';status.id='multiPromptStatus';panel.append(status);
 const results=document.createElement('div');results.id='multiPromptCards';results.style.display='grid';results.style.gap='14px';results.style.marginTop='14px';panel.append(results);
-const mainPanel=[...document.querySelectorAll('.layout .panel')].find(p=>p.querySelector('#imagePrompt'));
-if(mainPanel){const statusNode=$('status');(statusNode?.parentElement||mainPanel).append(panel);}
+const mainPanel=[...document.querySelectorAll('.layout .panel')].find(p=>p.querySelector('#generate'));
+if(mainPanel){mainPanel.append(panel);}
 else document.querySelector('.wrap')?.append(panel);
 const variationIds=['outfit','color','hair','expression','pose','location','lighting','camera','look','poseLibBody','poseLibHands','poseLibGaze','poseLibExpression','poseLibMood','moodPreset','moodPalette','moodLighting','moodMaterial','moodAtmosphere','moodComposition'];
 function snapshot(){const state={};variationIds.forEach(id=>{const el=$(id);if(el&&el.tagName==='SELECT')state[id]=el.selectedIndex;});return state;}
