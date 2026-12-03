@@ -23,6 +23,72 @@ const results=document.createElement('div');results.id='multiPromptCards';result
 const mainPanel=[...document.querySelectorAll('.layout .panel')].find(p=>p.querySelector('#generate'));
 if(mainPanel){mainPanel.append(panel);}
 else document.querySelector('.wrap')?.append(panel);
+
+// SATUKAN SELURUH HASIL MODUL DI SATU AREA AKHIR.
+const ready=document.querySelector('.workflow-output');
+if(ready){
+ const dock=document.createElement('div');
+ dock.id='consolidatedPromptResults';
+ dock.style.display='grid';
+ dock.style.gap='18px';
+ dock.style.marginTop='22px';
+ const addSection=(title,node)=>{
+  if(!node)return;
+  const section=document.createElement('section');
+  section.className='prompt-result-section';
+  section.style.borderTop='1px solid var(--line)';
+  section.style.paddingTop='16px';
+  const heading=document.createElement('h4');
+  heading.textContent=title;
+  heading.style.margin='0 0 10px';
+  section.append(heading,node);
+  dock.append(section);
+ };
+ const moveField=(id,title)=>{
+  const element=$(id);
+  if(!element)return;
+  const field=element.closest('.field')||element.parentElement;
+  if(field)addSection(title,field);
+ };
+ moveField('negativePrompt','NEGATIVE PROMPT');
+ moveField('multiAngleOutput','HASIL MULTI-ANGLE');
+ moveField('storyboardOutput','HASIL STORYBOARD');
+ moveField('moodboardOutput','HASIL MOODBOARD');
+
+ // Hasil variasi ditampilkan di bagian hasil akhir, bukan di panel kontrol.
+ const variationHeading=document.createElement('h4');
+ variationHeading.textContent='HASIL GENERATOR BANYAK VARIASI';
+ variationHeading.style.margin='0 0 10px';
+ const variationSection=document.createElement('section');
+ variationSection.className='prompt-result-section';
+ variationSection.style.borderTop='1px solid var(--line)';
+ variationSection.style.paddingTop='16px';
+ variationSection.append(variationHeading,results);
+ dock.append(variationSection);
+
+ // Kolom hasil untuk platform juga dipindahkan ke area hasil akhir yang sama.
+ const usage=$('promptUsageCenter');
+ if(usage){
+  const usageLabel=usage.querySelector('label[for="usageOutput"]');
+  const usageOutput=$('usageOutput');
+  const usageActions=usage.querySelector('.actions');
+  const usageStatus=$('usageStatus');
+  const usageGroup=document.createElement('div');
+  usageGroup.style.display='grid';
+  usageGroup.style.gap='10px';
+  [usageLabel,usageOutput,usageActions,usageStatus].forEach(node=>{if(node)usageGroup.append(node);});
+  if(usageGroup.childElementCount)addSection('PAKET PROMPT SIAP PAKAI UNTUK PLATFORM AI',usageGroup);
+ }
+
+ const footer=document.querySelector('.footer');
+ if(footer&&footer.parentElement)footer.parentElement.insertBefore(ready,footer);
+ ready.append(dock);
+
+ // Jarak antarkelompok fitur agar panel tidak terlihat menumpuk.
+ const style=document.createElement('style');
+ style.textContent='.layout .panel > [id]{margin-top:22px!important;padding-top:16px;border-top:1px solid var(--line)}.prompt-result-section textarea{width:100%}.prompt-result-section .panel{margin-top:12px}';
+ document.head.append(style);
+}
 const variationIds=['outfit','color','hair','expression','pose','location','lighting','camera','look','poseLibBody','poseLibHands','poseLibGaze','poseLibExpression','poseLibMood','moodPreset','moodPalette','moodLighting','moodMaterial','moodAtmosphere','moodComposition'];
 function snapshot(){const state={};variationIds.forEach(id=>{const el=$(id);if(el&&el.tagName==='SELECT')state[id]=el.selectedIndex;});return state;}
 function restore(state){Object.entries(state).forEach(([id,index])=>{const el=$(id);if(el&&el.options.length)el.selectedIndex=Math.min(index,el.options.length-1);});}
